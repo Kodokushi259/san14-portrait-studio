@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>San14 呼吸立绘工作台 v2.1.0</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/importer.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="4"/>
+          <path d="M8.5 9.2c1.2-1.2 5.8-1.2 7 0"/>
+          <path d="M12 8.5v7.5"/>
+          <path d="M9 14.2c1.1.8 4.9.8 6 0"/>
+        </svg>
+      </span>
+      <h1 data-i18n="appTitle">San14 呼吸立绘工作台</h1>
+      <span id="versionBadge" class="badge badge-version">v2.1.0</span>
+      <span class="tag-offline">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span data-i18n="offlineBadge">纯离线 · 零 PS 依赖</span>
+      </span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="btnLang" class="btn btn-ghost btn-sm">
+        <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.8 10h14.4M10 2.5a11.5 11.5 0 0 1 0 15M10 2.5a11.5 11.5 0 0 0 0 15"/></svg>
+        <span data-i18n="langSwitch">繁體中文</span>
+      </button>
+      <button type="button" id="btnLogs" class="btn btn-ghost btn-sm">
+        <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h12M4 10h12M4 14.5h8"/></svg>
+        <span data-i18n="btnLogs">运行日志</span>
+      </button>
+      <button type="button" id="btnSettings" class="btn btn-ghost btn-sm">
+        <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.6"/><path d="M10 3.2v1.6M10 15.2v1.6M3.2 10h1.6M15.2 10h1.6M5.2 5.2l1.1 1.1M13.7 13.7l1.1 1.1M14.8 5.2l-1.1 1.1M6.3 13.7l-1.1 1.1"/></svg>
+        <span data-i18n="btnSettings">模型与设置</span>
+      </button>
+      <button type="button" id="btnAbout" class="btn btn-ghost btn-sm">
+        <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9.2v4.3M10 6.5h.01"/></svg>
+        <span data-i18n="btnAbout">关于与诊断</span>
+      </button>
+      <span class="topbar-sep" aria-hidden="true"></span>
+      <button type="button" id="btnQuit" class="btn btn-danger-outline btn-sm">
+        <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.2v6M6.2 5.2a6.5 6.5 0 1 0 7.6 0"/></svg>
+        <span data-i18n="btnQuit">安全退出</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="offlineBanner" class="offline-banner" role="alert" hidden>
+    <span class="offline-banner-dot" aria-hidden="true"></span>
+    <span class="offline-banner-text" data-i18n="sseDeadBanner">本地后台服务已停止，请重新双击「启动工具.bat」恢复</span>
+    <button type="button" id="btnRetryConn" class="btn btn-secondary btn-xs" data-i18n="sseDeadRetry">尝试重连</button>
+  </div>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <section class="drop-zone" id="dropZone">
+        <div class="drop-head">
+          <span class="drop-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13V4.5M6.8 7.5 10 4.3l3.2 3.2"/>
+              <path d="M3.5 12.8v2.2a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-2.2"/>
+            </svg>
+          </span>
+          <div class="drop-copy">
+            <p class="drop-title" data-i18n="dropTitle">拖入立绘图片或文件夹</p>
+            <p class="drop-sub" data-i18n="dropSub">支持 PNG / JPG / WebP / BMP</p>
+          </div>
+        </div>
+        <div class="drop-buttons">
+          <button type="button" id="btnPickFiles" class="btn btn-soft-accent btn-sm">
+            <span data-i18n="btnPickFiles">选择图片</span>
+          </button>
+          <button type="button" id="btnPickDir" class="btn btn-secondary btn-sm">
+            <span data-i18n="btnPickDir">选文件夹</span>
+          </button>
+          <button type="button" id="btnScanInput" class="btn btn-secondary btn-sm drop-btn-full">
+            <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.2A1.7 1.7 0 0 1 4.7 4.5h3.5l1.6 1.7h5.5A1.7 1.7 0 0 1 17 7.9v6.4a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 14.3V6.2Z"/></svg>
+            <span data-i18n="btnScanInput">加载 input\</span>
+          </button>
+        </div>
+        <div id="uploadProgress" class="upload-progress" role="status" aria-live="polite" hidden>
+          <span id="uploadProgressText" class="upload-progress-text"></span>
+          <progress id="uploadProgressBar" max="100" value="0"></progress>
+        </div>
+        <input id="fileInput" type="file" accept=".png,.jpg,.jpeg,.webp,.bmp" multiple hidden>
+        <input id="dirInput" type="file" webkitdirectory multiple hidden>
+      </section>
+
+      <div id="reworkBanner" class="rework-banner" role="status" aria-live="polite" hidden>
+        <div class="rework-banner-copy">
+          <span id="reworkBannerText" class="rework-banner-text"></span>
+          <span id="reworkBannerHint" class="rework-banner-hint" data-i18n="reworkBannerHint">导出将覆盖原成品并带回上次微调</span>
+        </div>
+        <div class="rework-banner-actions">
+          <button type="button" id="btnReworkSkipped" class="btn btn-soft-accent btn-xs" data-i18n="btnReworkSkipped">仍加入返工</button>
+          <button type="button" id="btnDismissRework" class="rework-dismiss" aria-label="关闭" data-i18n-aria="btnClose">×</button>
+        </div>
+      </div>
+
+      <div class="queue-header">
+        <div class="queue-header-title">
+          <span data-i18n="queueTitle">素材队列</span>
+          <span id="queueCount" class="queue-count">0</span>
+          <span class="queue-autosave" data-i18n="queueAutoSaved" data-i18n-title="queueAutoSavedTip" title="队列、蒙版修改与微调参数会自动保存，下次打开工具原样恢复">自动保存</span>
+        </div>
+        <div class="queue-header-actions">
+          <button type="button" id="btnDedupeQueue" class="btn-link" hidden>移除重复</button>
+          <button type="button" id="btnClearQueue" class="btn-link" data-i18n="btnClear">清空</button>
+        </div>
+      </div>
+      <ul id="queueList" class="queue-list" aria-label="图片队列" data-i18n-aria="ariaQueue"></ul>
+    </aside>
+
+    <section class="stage">
+      <div class="toolbar">
+        <div class="toolbar-controls">
+          <div class="ctrl-group">
+            <label class="ctrl" for="selModel">
+              <span class="ctrl-label" data-i18n="lblModel">抠图模型</span>
+              <select id="selModel"></select>
+            </label>
+            <button type="button" id="btnModelsDock" class="btn btn-secondary btn-sm">
+              <span class="btn-label" data-i18n="btnModelsDock">下载模型</span>
+            </button>
+          </div>
+          <span class="toolbar-sep" aria-hidden="true"></span>
+          <label class="ctrl" for="selAlphaMode">
+            <span class="ctrl-label" data-i18n="lblAlpha">透明图策略</span>
+            <select id="selAlphaMode">
+              <option value="auto" data-i18n="optAlphaAuto">自动判断（有透明则跳过）</option>
+              <option value="skip" data-i18n="optAlphaSkip">跳过抠图（仅重排）</option>
+              <option value="force" data-i18n="optAlphaForce">强制 AI 重抠</option>
+            </select>
+          </label>
+          <label class="ctrl ctrl-check">
+            <input type="checkbox" id="chkBottomFade" checked>
+            <span data-i18n="lblFade">1024 底部渐隐</span>
+          </label>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" id="btnRunRemaining" class="btn btn-primary" data-i18n-title="btnRunRemainingTip" title="只处理还没导出的图；已生成的图沿用现有蒙版和细抠结果，按当前微调直接出图">
+            <svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.2 4.6a.9.9 0 0 1 1.36-.77l8.2 5.4a.9.9 0 0 1 0 1.54l-8.2 5.4A.9.9 0 0 1 6.2 15.4V4.6Z"/></svg>
+            <span data-i18n="btnRunRemaining">开始批量生成</span>
+          </button>
+          <button type="button" id="btnRunBatch" class="btn btn-secondary" data-i18n-title="btnRunBatchTip" title="强制重新抠图并覆盖全部结果（微调参数保留，细抠蒙版会被覆盖）">
+            <span data-i18n="btnRunBatch">全部生成</span>
+          </button>
+          <button type="button" id="btnCancelBatch" class="btn btn-danger-outline" hidden>
+            <span data-i18n="btnCancel">取消</span>
+          </button>
+          <button type="button" id="btnOpenOutput" class="btn btn-secondary">
+            <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.2A1.7 1.7 0 0 1 4.7 4.5h3.5l1.6 1.7h5.5A1.7 1.7 0 0 1 17 7.9v6.4a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 14.3V6.2Z"/></svg>
+            <span data-i18n="btnOpenOutput">打开 output\</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="batchProgress" class="batch-progress" role="status" aria-live="polite" hidden>
+        <span id="batchProgressText" class="batch-progress-text"></span>
+        <progress id="batchProgressBar" max="100" value="0"></progress>
+      </div>
+
+      <section id="modelGuideDock" class="model-guide-dock" hidden aria-label="模型下载与引导" data-i18n-aria="ariaModelDock"></section>
+
+      <nav class="tabs" aria-label="工作视图" data-i18n-aria="ariaTabs">
+        <button type="button" class="tab active" data-tab="preview">
+          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="6" height="6" rx="1.2"/><rect x="11" y="3.5" width="6" height="6" rx="1.2"/><rect x="3" y="11.5" width="14" height="5" rx="1.2"/></svg>
+          <span data-i18n="tabPreview">三视图预览与微调</span>
+        </button>
+        <button type="button" class="tab" data-tab="mask">
+          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.8 3.6a2.1 2.1 0 0 1 2.9 2.9l-7.9 7.9-3.8.9.9-3.8 7.9-7.9Z"/><path d="M11.8 5.6l2.6 2.6"/></svg>
+          <span data-i18n="tabMask">细抠蒙版画板</span>
+        </button>
+        <button type="button" class="tab" data-tab="importer">
+          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5v8.5M6.8 8.8 10 12l3.2-3.2"/><rect x="3.5" y="13.2" width="13" height="3.3" rx="1.2"/></svg>
+          <span data-i18n="tabImporter">一键导入游戏</span>
+        </button>
+      </nav>
+
+      <div id="panelPreview" class="panel active"></div>
+      <div id="panelMask" class="panel"></div>
+      <div id="panelImporter" class="panel"></div>
+    </section>
+  </main>
+
+  <dialog id="dlgSettings" closedby="any" aria-labelledby="dlgSettingsTitle">
+    <div class="dlg-head">
+      <h2 id="dlgSettingsTitle" data-i18n="dlgSettingsTitle">模型管理与导出参数</h2>
+      <button type="button" class="btn btn-ghost btn-sm dlg-close" data-close="dlgSettings" data-i18n="btnClose">关闭</button>
+    </div>
+    <div id="settingsBody" class="dlg-body"></div>
+  </dialog>
+
+  <dialog id="dlgAbout" closedby="any" aria-labelledby="dlgAboutTitle">
+    <div class="dlg-head">
+      <h2 id="dlgAboutTitle" data-i18n="dlgAboutTitle">关于、合规声明与诊断导出</h2>
+      <button type="button" class="btn btn-ghost btn-sm dlg-close" data-close="dlgAbout" data-i18n="btnClose">关闭</button>
+    </div>
+    <div id="aboutBody" class="dlg-body"></div>
+  </dialog>
+
+  <dialog id="dlgLogs" closedby="any" aria-labelledby="dlgLogsTitle">
+    <div class="dlg-head">
+      <h2 id="dlgLogsTitle" data-i18n="dlgLogsTitle">实时运行日志与内存监控</h2>
+      <button type="button" class="btn btn-ghost btn-sm dlg-close" data-close="dlgLogs" data-i18n="btnClose">关闭</button>
+    </div>
+    <div id="logsBody" class="dlg-body"></div>
+  </dialog>
+
+  <dialog id="dlgConfirm" class="dlg-confirm" aria-labelledby="dlgConfirmTitle">
+    <div class="dlg-head">
+      <h1 id="dlgConfirmTitle" style="font-size:15.5px;margin:0;">确认操作</h1>
+    </div>
+    <div class="dlg-body">
+      <p id="dlgConfirmMsg" class="dlg-confirm-msg"></p>
+      <form method="dialog" class="dlg-confirm-actions">
+        <button type="submit" value="cancel" class="btn btn-secondary btn-sm" autofocus data-i18n="btnCancel">取消</button>
+        <button type="submit" id="btnConfirmOk" value="confirm" class="btn btn-danger-outline btn-sm">确认</button>
+      </form>
+    </div>
+  </dialog>
+
+  <div id="quitOverlay" class="quit-overlay" role="status" aria-live="polite" hidden>
+    <div class="quit-card">
+      <div class="quit-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="m8.5 12.5 2.4 2.4 4.8-5.2"/>
+        </svg>
+      </div>
+      <h2 class="quit-title" data-i18n="quitMaskTitle">已安全退出</h2>
+      <p class="quit-desc" data-i18n="quitMaskDesc">后台服务已停止，可直接关闭此标签页。如需再次使用，请重新双击「启动工具.bat」。</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

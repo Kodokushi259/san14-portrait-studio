@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "language": "zh-Hans",
+  "matting_model": "birefnet_lite_512_fp16",
+  "pose_model": "rtmo_s_body7",
+  "device_mode": "auto",
+  "alpha_mode": "auto",
+  "bottom_fade": true,
+  "bg_preset": "auto",
+  "fade_start": 694,
+  "fade_end": 1024,
+  "feather_512": 2.0,
+  "feather_1024": 1.0,
+  "feather_2048": 4.0,
+  "input_dir": "",
+  "output_dir": "",
+  "game_dir": "",
+  "auto_open_output": true
+}

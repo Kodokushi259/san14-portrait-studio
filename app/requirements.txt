@@ -1,0 +1,5 @@
+# SAN14 呼吸立绘工具 v2.1.0 —— 精简核心依赖（零 PS / 零 SciPy / 零 MediaPipe）
+numpy==2.5.3
+opencv-python==4.10.0.84
+pillow==12.3.0
+onnxruntime-directml==1.24.4

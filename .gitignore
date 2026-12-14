@@ -1,0 +1,40 @@
+# Python & 测试缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 本地临时产物与发版构建
+_tmp/
+.scratch/
+dist/
+logs/
+*.log
+使用说明.pdf
+app/THIRD_PARTY_NOTICES.txt
+
+# 运行态数据、本机配置与便携运行时
+app/_runtime_cache/
+app/userdata/
+_runtime_cache/
+userdata/
+app/runtime/
+app/config/settings.json
+
+# 用户输入输出目录（仅保留占位文件）
+input/*
+!input/.gitkeep
+output/*
+!output/.gitkeep
+
+# 大体积模型权重与二进制工具
+app/models/matting/*.onnx
+app/models/detect/*.onnx
+app/models/detect/*.task
+app/assets/*.exe
+
+# 系统与编辑器杂项
+desktop.ini
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

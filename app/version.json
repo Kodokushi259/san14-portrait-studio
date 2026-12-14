@@ -1,0 +1,8 @@
+{
+  "name": "San14呼吸立绘工具",
+  "version": "2.1.0",
+  "schema_version": 1,
+  "min_os": "Windows 10 / 11 x64",
+  "build_date": "2026-12-14",
+  "repo_note": "Offline San14 portrait cutout & breathing sprite generator"
+}

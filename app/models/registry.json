@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "default_matting": "birefnet_lite_512_fp16",
+  "default_pose": "rtmo_s_body7",
+  "matting_models": [
+    {
+      "id": "birefnet_lite_512_fp16",
+      "tier": "fast",
+      "name_zh_hans": "小快极速 · 默认推荐 (BiRefNet-lite 512)",
+      "name_zh_hant": "小快極速 · 預設推薦 (BiRefNet-lite 512)",
+      "filename": "BiRefNet_lite_512_fp16.onnx",
+      "size_mb": 93.9,
+      "size_bytes": 98484532,
+      "download_sources": [
+        {
+          "id": "hf_mirror",
+          "label_zh_hans": "国内镜像 (hf-mirror · 免代理推荐)",
+          "label_zh_hant": "國內鏡像 (hf-mirror · 免代理推薦)",
+          "url": "https://hf-mirror.com/studioludens/birefnet-lite-512/resolve/main/onnx/model_fp16.onnx?download=true"
+        },
+        {
+          "id": "huggingface",
+          "label_zh_hans": "官方原站 (HuggingFace)",
+          "label_zh_hant": "官方原站 (HuggingFace)",
+          "url": "https://huggingface.co/studioludens/birefnet-lite-512/resolve/main/onnx/model_fp16.onnx?download=true"
+        }
+      ],
+      "input_size": [
+        512,
+        512
+      ],
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "apply_sigmoid": "auto",
+      "output_index": -1,
+      "license": "MIT",
+      "sha256": "eff9216bb2f9d3f023d9c2b7196845a7485739ab1f231593633e4d2344ffc516",
+      "allow_dml": true,
+      "description_zh_hans": "MIT 协议，全显卡通吃（约 2.9GB 显存、0.06秒/张）；退回 CPU 仅占 0.3GB 内存、约 1.8秒/张，4GB 老卡与轻薄本开箱即稳",
+      "description_zh_hant": "MIT 協議，全顯卡通吃（約 2.9GB 顯存、0.06秒/張）；退回 CPU 僅佔 0.3GB 記憶體、約 1.8秒/張，4GB 老卡與輕薄本開箱即穩"
+    },
+    {
+      "id": "ben2_fp16",
+      "tier": "quality",
+      "name_zh_hans": "高画质 1024 · 推荐 ≥6GB 显存 (BEN2)",
+      "name_zh_hant": "高畫質 1024 · 推薦 ≥6GB 顯存 (BEN2)",
+      "filename": "BEN2_fp16.onnx",
+      "size_mb": 209,
+      "size_bytes": 219121675,
+      "download_sources": [
+        {
+          "id": "hf_mirror",
+          "label_zh_hans": "国内镜像 (hf-mirror · 免代理推荐)",
+          "label_zh_hant": "國內鏡像 (hf-mirror · 免代理推薦)",
+          "url": "https://hf-mirror.com/onnx-community/BEN2-ONNX/resolve/main/onnx/model_fp16.onnx?download=true"
+        },
+        {
+          "id": "huggingface",
+          "label_zh_hans": "官方原站 (HuggingFace)",
+          "label_zh_hant": "官方原站 (HuggingFace)",
+          "url": "https://huggingface.co/onnx-community/BEN2-ONNX/resolve/main/onnx/model_fp16.onnx?download=true"
+        }
+      ],
+      "input_size": [
+        1024,
+        1024
+      ],
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "apply_sigmoid": "auto",
+      "output_index": -1,
+      "license": "MIT",
+      "sha256": "dfdc25f421f32a0d1268e0f2ff2153d340e8f1d52d3dd16f5dc33c1ce85cedf1",
+      "allow_dml": true,
+      "description_zh_hans": "MIT 协议，原生 1024 高精度发丝与古风衣袂抠图（约 4.6GB 显存、0.13秒/张，推荐 ≥6GB 显存，低显存自动回退 CPU）",
+      "description_zh_hant": "MIT 協議，原生 1024 高精度髮絲與古風衣袂去背（約 4.6GB 顯存、0.13秒/張，推薦 ≥6GB 顯存，低顯存自動回退 CPU）"
+    }
+  ],
+  "pose_models": [
+    {
+      "id": "rtmo_s_body7",
+      "tier": "fast",
+      "kind": "pose",
+      "name_zh_hans": "轻量极速 · 默认推荐 (RTMO-s Body7)",
+      "name_zh_hant": "輕量極速 · 預設推薦 (RTMO-s Body7)",
+      "filename": "rtmo_s_body7.onnx",
+      "size_mb": 37.8,
+      "size_bytes": 39617685,
+      "download_sources": [
+        {
+          "id": "hf_mirror",
+          "label_zh_hans": "国内镜像 (hf-mirror · 免代理推荐)",
+          "label_zh_hant": "國內鏡像 (hf-mirror · 免代理推薦)",
+          "url": "https://hf-mirror.com/bukuroo/RTMO-ONNX/resolve/main/rtmo-s.onnx?download=true"
+        },
+        {
+          "id": "huggingface",
+          "label_zh_hans": "官方原站 (HuggingFace)",
+          "label_zh_hant": "官方原站 (HuggingFace)",
+          "url": "https://huggingface.co/bukuroo/RTMO-ONNX/resolve/main/rtmo-s.onnx?download=true"
+        }
+      ],
+      "license": "Apache-2.0",
+      "sha256": "d0703d40d19f3921da51ae725402d5fdae4d2478c7442072d3101bd396f370d8",
+      "description_zh_hans": "Apache-2.0 协议，单阶段全图姿态识别（37.8MB / CPU ~58ms），含 HumanArt 动漫/古风训练，半身与俯拍不卡胸口",
+      "description_zh_hant": "Apache-2.0 協議，單階段全圖姿態辨識（37.8MB / CPU ~58ms），含 HumanArt 動漫/古風訓練，半身與俯拍不卡胸口"
+    },
+    {
+      "id": "rtmo_m_body7",
+      "tier": "quality",
+      "kind": "pose",
+      "name_zh_hans": "高精古风推荐 (RTMO-m Body7)",
+      "name_zh_hant": "高精古風推薦 (RTMO-m Body7)",
+      "filename": "rtmo_m_body7.onnx",
+      "size_mb": 85.1,
+      "size_bytes": 89269977,
+      "download_sources": [
+        {
+          "id": "hf_mirror",
+          "label_zh_hans": "国内镜像 (hf-mirror · 免代理推荐)",
+          "label_zh_hant": "國內鏡像 (hf-mirror · 免代理推薦)",
+          "url": "https://hf-mirror.com/bukuroo/RTMO-ONNX/resolve/main/rtmo-m.onnx?download=true"
+        },
+        {
+          "id": "huggingface",
+          "label_zh_hans": "官方原站 (HuggingFace)",
+          "label_zh_hant": "官方原站 (HuggingFace)",
+          "url": "https://huggingface.co/bukuroo/RTMO-ONNX/resolve/main/rtmo-m.onnx?download=true"
+        }
+      ],
+      "license": "Apache-2.0",
+      "sha256": "750d872151ff4652f02c738efc3a547e112ce9b688fe920bc17f948e8c3afdac",
+      "description_zh_hans": "Apache-2.0 协议，复杂古风衣摆、宽发散开与俯拍/坐姿对称性更稳（85.1MB / CPU ~122ms）",
+      "description_zh_hant": "Apache-2.0 協議，複雜古風衣擺、寬髮散開與俯拍/坐姿對稱性更穩（85.1MB / CPU ~122ms）"
+    }
+  ]
+}
